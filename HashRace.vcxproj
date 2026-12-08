@@ -135,6 +135,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="CryptoHashes.cpp" />
     <ClCompile Include="HashRace.cpp" />
   </ItemGroup>
   <ItemGroup>

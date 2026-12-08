@@ -1,12 +1,11 @@
 #include <vector>
 #include <chrono>
-#include <algorithm>
 #include <string>
 #include <iostream>
 #include <sstream>
 #include <fstream>
-#include <regex>
-#include <cctype>
+#include <set>
+#include <iomanip>
 
 #include "DataSetRegister.h"
 #include "Participants.h"
@@ -17,33 +16,15 @@
 
 using namespace std;
 
-string ParseName(string& method_name)
-{
-    transform(method_name.begin(), method_name.end(), method_name.begin(),
-        [](unsigned char c) { return std::tolower(c); });
-
-    auto res = regex_replace(method_name, std::regex("_by_"), "\t");
-
-    if (res.length() == method_name.length())
-    {
-        res = regex_replace(res, std::regex("by"), "\t");
-
-        if (res.length() == method_name.length())
-            res = regex_replace(res, std::regex("_"), "\t");
-    }
-
-    return res;
-}
-
-#define RUN(x) {                \
-    Run(#x, x, data);           \
+#define RUN(x) {               \
+    Run(#x, x, data);          \
 }
 
 static string team = "";
 static string dataset = "";
 static vector<string> logs;
 
-// Запуск алгоритма и измерение времени
+// Измеряем время отдельно от подсчета коллизий.
 void Run(string method_name, Participant p, const vector<Bytes>& data)
 {
     vector<Digest> res;
@@ -52,24 +33,43 @@ void Run(string method_name, Participant p, const vector<Bytes>& data)
     auto start = chrono::steady_clock::now();
 
     for (const Bytes& element : data)
-    {
         res.push_back(p(element));
-    }
 
     auto stop = chrono::steady_clock::now();
 
-    auto time = chrono::duration_cast<chrono::microseconds>(
-        stop - start
-    ).count();
+    auto time = chrono::duration_cast<chrono::microseconds>(stop - start).count();
 
+    // Одинаковый вход, повторяющийся несколько раз, не является коллизией.
+    // Коллизии считаются только между разными входными значениями.
+    set<Bytes> uniqueInputs;
+    set<Digest> uniqueHashes;
+    size_t collisions = 0;
 
-    ostringstream oss{};
+    for (size_t i = 0; i < data.size(); i++)
+    {
+        if (uniqueInputs.insert(data[i]).second)
+        {
+            if (!uniqueHashes.insert(res[i]).second)
+                collisions++;
+        }
+    }
 
+    size_t uniqueCount = uniqueInputs.size();
+    size_t hashBits = res.empty() ? 0 : res.front().size() * 8;
+    double collisionRate = uniqueCount == 0
+        ? 0.0
+        : 100.0 * collisions / uniqueCount;
+
+    ostringstream oss;
     oss << "\"" << dataset << "\"\t"
         << data.size() << "\t"
+        << uniqueCount << "\t"
         << team << "\t"
-        << ParseName(method_name) << "\t"
-        << time;
+        << method_name << "\t"
+        << hashBits << "\t"
+        << time << "\t"
+        << collisions << "\t"
+        << fixed << setprecision(6) << collisionRate;
 
     logs.push_back(oss.str());
 }
@@ -80,43 +80,45 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
+    cout << endl << "**************HASH RACE**************" << endl << endl;
+    auto dataSets = GenerateDataSets();
+
+    while (!dataSets.empty())
     {
-        cout << endl
-            << "**************HASH RACE**************"
-            << endl << endl;
+        auto& ds = dataSets.top();
+        dataset = ds.description;
+        auto& data = ds.data;
 
-        auto dataSets = GenerateDataSets();
+        cout << "Testing: " << dataset << endl;
 
-        while (!dataSets.empty())
-        {
-            auto& ds = dataSets.top();
+        //-------------------- Эталонные алгоритмы --------------------
+        team = "WindowsCNG";
+        RUN(md5_reference);
+        RUN(sha256_reference);
 
-            dataset = ds.description;
-            auto& data = ds.data;
+        //-------------------- IzavovTeam --------------------
+        team = "IzavovTeam";
+        // Подключайте только реально реализованные функции.
+        // RUN(jensen_by_Andreev);
+        // RUN(murmur3_by_Zayats);
+        // RUN(crc32_by_Sadaev);
+        // RUN(fnv1a_by_Ermakov);
+        // RUN(djb2_by_Patrika);
 
-
-            //------------- АЛГОРИТМЫ УЧАСТНИКОВ -------------
-
-            // team = "IzavovTeam";
-            // RUN(algorithm_by_Ivanov);
-            // RUN(algorithm_by_Petrov);
-            // RUN(algorithm_by_Sidorov);
-
-            //------------------------------------------------
-
-
-            dataSets.pop();
-        }
+        dataSets.pop();
     }
 
+    ofstream fout("release.txt");
+    if (!fout.is_open())
     {
-        ofstream fout("release.txt");
-
-        for (auto& s : logs)
-            fout << s << endl;
+        cerr << "Cannot open release.txt" << endl;
+        return 1;
     }
+
+    fout << "Dataset\tElements\tUniqueInputs\tTeam\tAlgorithm\tHashBits\tTime_us\tCollisions\tCollisionRate_pct\n";
+    for (const string& s : logs)
+        fout << s << endl;
 
     cout << "Testing finished!" << endl;
-
     return 0;
 }
