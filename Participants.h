@@ -1,14 +1,16 @@
+
 #pragma once
-#include "HashTypes.h"
 
-using Participant = Digest(*)(const Bytes&);
+#include <string>
 
-//-------------------- Windows CNG --------------------
-Digest md5_reference(const Bytes& data);
-Digest sha256_reference(const Bytes& data);
+// Общий тип функции хеширования
+using Participant = std::string(*)(const std::string&);
+
+//-------------------- Эталонные алгоритмы --------------------
+std::string md5_reference(const std::string& data);
+std::string sha256_reference(const std::string& data);
 
 //-------------------- IzavovTeam --------------------
-// Участник добавляет объявление своей функции.
 
-// Jensen Lookup / Андреев
-// Digest jensen_by_Andreev(const Bytes& data);
+// Андреев - Jensen Lookup
+std::string jensen_by_Andreev(const std::string& data);

@@ -1,19 +1,27 @@
-#include "HashTypes.h"
-
 #include <windows.h>
 #include <bcrypt.h>
+
+#include <string>
+#include <vector>
 #include <stdexcept>
 
 #pragma comment(lib, "bcrypt.lib")
 
-static Digest HashCNG(BCRYPT_ALG_HANDLE algorithm, const Bytes& data, ULONG hashSize)
+// Выполняем хеширование и преобразуем результат в строку
+static std::string HashCNG(
+    BCRYPT_ALG_HANDLE algorithm,
+    const std::string& data,
+    ULONG hashSize)
 {
-    Digest result(hashSize);
+    std::vector<unsigned char> hashBytes(hashSize);
+
     unsigned char empty = 0;
 
     PUCHAR input = data.empty()
         ? &empty
-        : const_cast<PUCHAR>(data.data());
+        : reinterpret_cast<PUCHAR>(
+            const_cast<char*>(data.data())
+            );
 
     NTSTATUS status = BCryptHash(
         algorithm,
@@ -21,22 +29,38 @@ static Digest HashCNG(BCRYPT_ALG_HANDLE algorithm, const Bytes& data, ULONG hash
         0,
         input,
         static_cast<ULONG>(data.size()),
-        result.data(),
+        hashBytes.data(),
         hashSize
     );
 
     if (status < 0)
         throw std::runtime_error("BCryptHash failed");
 
+    // Переводим байты хеша в шестнадцатеричную строку
+    const char hex[] = "0123456789abcdef";
+
+    std::string result;
+    result.reserve(hashSize * 2);
+
+    for (unsigned char byte : hashBytes)
+    {
+        result.push_back(hex[byte >> 4]);
+        result.push_back(hex[byte & 0x0F]);
+    }
+
     return result;
 }
 
-Digest md5_reference(const Bytes& data)
+//-------------------- MD5 --------------------
+
+std::string md5_reference(const std::string& data)
 {
     return HashCNG(BCRYPT_MD5_ALG_HANDLE, data, 16);
 }
 
-Digest sha256_reference(const Bytes& data)
+//-------------------- SHA-256 --------------------
+
+std::string sha256_reference(const std::string& data)
 {
     return HashCNG(BCRYPT_SHA256_ALG_HANDLE, data, 32);
 }

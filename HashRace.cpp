@@ -24,25 +24,28 @@ static string team = "";
 static string dataset = "";
 static vector<string> logs;
 
-// Измеряем время отдельно от подсчета коллизий.
-void Run(string method_name, Participant p, const vector<Bytes>& data)
+// Запуск алгоритма и измерение времени
+void Run(const string& method_name, Participant p, const vector<string>& data)
 {
-    vector<Digest> res;
+    vector<string> res;
     res.reserve(data.size());
 
     auto start = chrono::steady_clock::now();
 
-    for (const Bytes& element : data)
+    for (const string& element : data)
         res.push_back(p(element));
 
     auto stop = chrono::steady_clock::now();
 
-    auto time = chrono::duration_cast<chrono::microseconds>(stop - start).count();
+    auto time = chrono::duration_cast<chrono::microseconds>(
+        stop - start
+    ).count();
 
-    // Одинаковый вход, повторяющийся несколько раз, не является коллизией.
-    // Коллизии считаются только между разными входными значениями.
-    set<Bytes> uniqueInputs;
-    set<Digest> uniqueHashes;
+
+    // Проверяем коллизии
+    set<string> uniqueInputs;
+    set<string> uniqueHashes;
+
     size_t collisions = 0;
 
     for (size_t i = 0; i < data.size(); i++)
@@ -54,13 +57,21 @@ void Run(string method_name, Participant p, const vector<Bytes>& data)
         }
     }
 
+    // Вычисляем количество уникальных входных данных
     size_t uniqueCount = uniqueInputs.size();
-    size_t hashBits = res.empty() ? 0 : res.front().size() * 8;
+
+    // Определяем размер хеша в битах
+    // Все алгоритмы возвращают шестнадцатеричную строку
+    size_t hashBits = res.empty() ? 0 : res.front().size() * 4;
+
     double collisionRate = uniqueCount == 0
         ? 0.0
         : 100.0 * collisions / uniqueCount;
 
+
+    // Формируем строку результата
     ostringstream oss;
+
     oss << "\"" << dataset << "\"\t"
         << data.size() << "\t"
         << uniqueCount << "\t"
@@ -80,35 +91,34 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    cout << endl << "**************HASH RACE**************" << endl << endl;
+    cout << endl << "************** HASH RACE **************" << endl << endl;
+
+    // Получаем все зарегистрированные наборы данных
     auto dataSets = GenerateDataSets();
 
     while (!dataSets.empty())
     {
         auto& ds = dataSets.top();
+
         dataset = ds.description;
         auto& data = ds.data;
 
         cout << "Testing: " << dataset << endl;
 
-        //-------------------- Эталонные алгоритмы --------------------
         team = "WindowsCNG";
+
         RUN(md5_reference);
         RUN(sha256_reference);
 
         //-------------------- IzavovTeam --------------------
         team = "IzavovTeam";
-        // Подключайте только реально реализованные функции.
-        // RUN(jensen_by_Andreev);
-        // RUN(murmur3_by_Zayats);
-        // RUN(crc32_by_Sadaev);
-        // RUN(fnv1a_by_Ermakov);
-        // RUN(djb2_by_Patrika);
 
         dataSets.pop();
     }
 
+    //-------------------- Сохранение результатов --------------------
     ofstream fout("release.txt");
+
     if (!fout.is_open())
     {
         cerr << "Cannot open release.txt" << endl;
@@ -116,9 +126,14 @@ int main()
     }
 
     fout << "Dataset\tElements\tUniqueInputs\tTeam\tAlgorithm\tHashBits\tTime_us\tCollisions\tCollisionRate_pct\n";
+
     for (const string& s : logs)
         fout << s << endl;
 
-    cout << "Testing finished!" << endl;
+    fout.close();
+
+    cout << endl << "Testing finished!" << endl;
+    cout << "Results saved to release.txt" << endl;
+
     return 0;
 }

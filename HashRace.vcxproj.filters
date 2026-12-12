@@ -26,9 +26,6 @@
     <ClInclude Include="DataSetRegister.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="HashTypes.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Participants.h">
       <Filter>Header Files</Filter>
     </ClInclude>

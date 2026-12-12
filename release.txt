@@ -1,0 +1,7 @@
+Dataset	Elements	UniqueInputs	Team	Algorithm	HashBits	Time_us	Collisions	CollisionRate_pct
+"DEMO: repeated (100000, 1000 unique)"	100000	1000	WindowsCNG	md5_reference	128	21848	0	0.000000
+"DEMO: repeated (100000, 1000 unique)"	100000	1000	WindowsCNG	sha256_reference	256	16837	0	0.000000
+"DEMO: long unique (250000)"	250000	250000	WindowsCNG	md5_reference	128	79061	0	0.000000
+"DEMO: long unique (250000)"	250000	250000	WindowsCNG	sha256_reference	256	47852	0	0.000000
+"DEMO: short unique (250000)"	250000	250000	WindowsCNG	md5_reference	128	52776	0	0.000000
+"DEMO: short unique (250000)"	250000	250000	WindowsCNG	sha256_reference	256	37594	0	0.000000
