@@ -4,7 +4,7 @@
 #include <cstring>
 #include <vector>
 
-namespace murmur3_wiki 
+namespace murmur3
 {
 static inline uint32_t murmur_32_scramble(uint32_t k) 
     {
