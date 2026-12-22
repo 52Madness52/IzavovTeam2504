@@ -21,6 +21,12 @@
     <ClCompile Include="CryptoHashes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="datasets_zaid.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="murmur3_zaid.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DataSetRegister.h">

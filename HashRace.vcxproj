@@ -136,7 +136,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CryptoHashes.cpp" />
+    <ClCompile Include="DataSets_SHA256.cpp" />
+    <ClCompile Include="datasets_zaid.cpp" />
     <ClCompile Include="HashRace.cpp" />
+    <ClCompile Include="murmur3_zaid.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DataSetRegister.h" />

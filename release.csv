@@ -1,0 +1,13 @@
+Dataset;Elements;UniqueInputs;Algorithm;HashBits;Time_us;Time_ms;Collisions;CollisionRate_pct
+"SHA256: costly 1000 (50000)";50000;50000;sha256_reference;256;38623;38.623;0;0.000000
+"SHA256: costly 1000 (50000)";50000;50000;murmur3_zaid;32;22261;22.261;0;0.000000
+"SHA256: normal 30 (50000)";50000;50000;sha256_reference;256;11427;11.427;0;0.000000
+"SHA256: normal 30 (50000)";50000;50000;murmur3_zaid;32;3562;3.562;1;0.002000
+"SHA256: favorable 5 (500000)";500000;500000;sha256_reference;256;114663;114.663;0;0.000000
+"SHA256: favorable 5 (500000)";500000;500000;murmur3_zaid;32;33258;33.258;16;0.003200
+"Zaid: 1000 chars";50000;50000;sha256_reference;256;37916;37.916;0;0.000000
+"Zaid: 1000 chars";50000;50000;murmur3_zaid;32;20304;20.304;1;0.002000
+"Zaid: 30 chars";50000;50000;sha256_reference;256;11999;11.999;0;0.000000
+"Zaid: 30 chars";50000;50000;murmur3_zaid;32;3342;3.342;0;0.000000
+"Zaid: 5 chars";50000;50000;sha256_reference;256;11114;11.114;0;0.000000
+"Zaid: 5 chars";50000;50000;murmur3_zaid;32;3139;3.139;0;0.000000

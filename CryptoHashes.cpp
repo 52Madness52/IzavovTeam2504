@@ -7,21 +7,19 @@
 
 #pragma comment(lib, "bcrypt.lib")
 
-// Выполняем хеширование и преобразуем результат в строку
+// Используем встроенную реализацию SHA-256 из Windows CNG.
+// Результат возвращаем как шестнадцатеричную строку.
 static std::string HashCNG(
     BCRYPT_ALG_HANDLE algorithm,
     const std::string& data,
     ULONG hashSize)
 {
     std::vector<unsigned char> hashBytes(hashSize);
-
     unsigned char empty = 0;
 
     PUCHAR input = data.empty()
         ? &empty
-        : reinterpret_cast<PUCHAR>(
-            const_cast<char*>(data.data())
-            );
+        : reinterpret_cast<PUCHAR>(const_cast<char*>(data.data()));
 
     NTSTATUS status = BCryptHash(
         algorithm,
@@ -36,9 +34,7 @@ static std::string HashCNG(
     if (status < 0)
         throw std::runtime_error("BCryptHash failed");
 
-    // Переводим байты хеша в шестнадцатеричную строку
     const char hex[] = "0123456789abcdef";
-
     std::string result;
     result.reserve(hashSize * 2);
 
@@ -50,15 +46,6 @@ static std::string HashCNG(
 
     return result;
 }
-
-//-------------------- MD5 --------------------
-
-std::string md5_reference(const std::string& data)
-{
-    return HashCNG(BCRYPT_MD5_ALG_HANDLE, data, 16);
-}
-
-//-------------------- SHA-256 --------------------
 
 std::string sha256_reference(const std::string& data)
 {
