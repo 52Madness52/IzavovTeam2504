@@ -9,7 +9,7 @@ struct DataSet
     std::vector<std::string> data;
 };
 
-// Генераторы наборов Андреева (пока не подключены).
+// Генераторы наборов Андреева.
 std::vector<std::string> Data1_by_Andreev();
 std::vector<std::string> Data2_by_Andreev();
 std::vector<std::string> Data3_by_Andreev();
@@ -37,6 +37,11 @@ inline std::stack<DataSet> GenerateDataSets()
     dataSets.push({ "SHA256: favorable 5 (500000)", Data1_SHA256() });
     dataSets.push({ "SHA256: normal 30 (50000)", Data2_SHA256() });
     dataSets.push({ "SHA256: costly 1000 (50000)", Data3_SHA256() });
+
+    // Jenkins lookup3:
+    dataSets.push({ "Andreev: 5 chars", Data1_by_Andreev() });
+    dataSets.push({ "Andreev: 30 chars", Data2_by_Andreev() });
+    dataSets.push({ "Andreev: 1000 chars", Data3_by_Andreev() });
 
     return dataSets;
 }

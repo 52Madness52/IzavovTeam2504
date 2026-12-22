@@ -135,6 +135,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Algorithm_Andreev.cpp" />
+    <ClCompile Include="DataSets_Andreev.cpp" />
     <ClCompile Include="CryptoHashes.cpp" />
     <ClCompile Include="DataSets_SHA256.cpp" />
     <ClCompile Include="datasets_zaid.cpp" />
