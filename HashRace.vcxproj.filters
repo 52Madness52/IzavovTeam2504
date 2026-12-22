@@ -18,6 +18,9 @@
     <ClCompile Include="Algorithm_Ermakov.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="DataSets_Ermakov.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="HashRace.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
