@@ -44,7 +44,7 @@ string ShortName(const string& name)
 {
     if (name == "sha256_reference") return "SHA-256";
     if (name == "murmur3_zaid") return "Murmur3";
-    if (name == "jensen_by_Andreev") return "Jensen";
+    if (name == "jenkins_lookup3_by_Andreev") return "Jenkins Lookup3";
     if (name == "crc32_by_Sadaev") return "CRC-32";
     if (name == "fnv1a_by_Ermakov") return "FNV-1a";
     if (name == "djb2_by_Patrika") return "DJB2";
@@ -173,7 +173,7 @@ int main()
 
         //-------------------- IzavovTeam --------------------
         RUN(murmur3_zaid);
-        // RUN(jensen_by_Andreev);
+        RUN(jenkins_lookup3_by_Andreev);
         // RUN(crc32_by_Sadaev);
         RUN(fnv1a_by_Ermakov);
         // RUN(djb2_by_Patrika);
