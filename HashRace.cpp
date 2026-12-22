@@ -112,6 +112,8 @@ int main()
 
         //-------------------- IzavovTeam --------------------
         team = "IzavovTeam";
+        
+        RUN(murmur3_zaid);
 
         dataSets.pop();
     }

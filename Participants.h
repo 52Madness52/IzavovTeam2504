@@ -14,3 +14,6 @@ std::string sha256_reference(const std::string& data);
 
 // Андреев - Jensen Lookup
 std::string jensen_by_Andreev(const std::string& data);
+
+// Зайд - MurmurHash3 x86_32
+std::string murmur3_zaid(const std::string& data);
