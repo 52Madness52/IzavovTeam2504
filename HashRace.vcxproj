@@ -136,8 +136,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Algorithm_Andreev.cpp" />
+    <ClCompile Include="Algorithm_Patrika.cpp" />
     <ClCompile Include="DataSets_Andreev.cpp" />
     <ClCompile Include="Algorithm_SHA256.cpp" />
+    <ClCompile Include="DataSets_Patrika.cpp" />
     <ClCompile Include="DataSets_SHA256.cpp" />
     <ClCompile Include="datasets_zaid.cpp" />
     <ClCompile Include="Algorithm_Ermakov.cpp" />

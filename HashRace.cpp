@@ -179,7 +179,7 @@ int main()
         RUN(jenkins_lookup3_by_Andreev);
         RUN(crc32_by_Sadaev);
         RUN(fnv1a_by_Ermakov);
-        // RUN(djb2_by_Patrika);
+        RUN(djb2_by_Patrika);
 
         report.push_back({ dataset, data.size(), currentResults });
         dataSets.pop();
