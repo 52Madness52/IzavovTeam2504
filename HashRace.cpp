@@ -12,6 +12,9 @@
 #include "Participants.h"
 
 #ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 
@@ -174,7 +177,7 @@ int main()
         //-------------------- IzavovTeam --------------------
         RUN(murmur3_zaid);
         // RUN(jensen_by_Andreev);
-        // RUN(crc32_by_Sadaev);
+        RUN(crc32_by_Sadaev);
         // RUN(fnv1a_by_Ermakov);
         // RUN(djb2_by_Patrika);
 

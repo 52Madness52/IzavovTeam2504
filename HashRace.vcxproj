@@ -138,6 +138,8 @@
     <ClCompile Include="CryptoHashes.cpp" />
     <ClCompile Include="DataSets_SHA256.cpp" />
     <ClCompile Include="datasets_zaid.cpp" />
+    <ClCompile Include="Algorithm_Sadaev.cpp" />
+    <ClCompile Include="DataSets_Sadaev.cpp" />
     <ClCompile Include="HashRace.cpp" />
     <ClCompile Include="murmur3_zaid.cpp" />
   </ItemGroup>
