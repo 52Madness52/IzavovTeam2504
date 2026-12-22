@@ -33,6 +33,11 @@ std::vector<std::string> Data1_by_Sadaev();
 std::vector<std::string> Data2_by_Sadaev();
 std::vector<std::string> Data3_by_Sadaev();
 
+// DJB2:
+std::vector<std::string> Data1_by_Patrika();
+std::vector<std::string> Data2_by_Patrika();
+std::vector<std::string> Data3_by_Patrika();
+
 inline std::stack<DataSet> GenerateDataSets()
 {
     std::stack<DataSet> dataSets;
@@ -61,6 +66,11 @@ inline std::stack<DataSet> GenerateDataSets()
     dataSets.push({ "Andreev: 5 chars", Data1_by_Andreev() });
     dataSets.push({ "Andreev: 30 chars", Data2_by_Andreev() });
     dataSets.push({ "Andreev: 1000 chars", Data3_by_Andreev() });
+
+    // DJB2:
+    dataSets.push({ "Patrika: 5 chars", Data1_by_Patrika() });
+    dataSets.push({ "Patrika: 30 chars", Data2_by_Patrika() });
+    dataSets.push({ "Patrika: 1000 chars", Data3_by_Patrika() });
 
     return dataSets;
 }
