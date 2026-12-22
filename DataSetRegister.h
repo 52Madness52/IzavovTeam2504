@@ -9,17 +9,17 @@ struct DataSet
     std::vector<std::string> data;
 };
 
-// Генераторы наборов Андреева.
+// Jenkins lookup3:
 std::vector<std::string> Data1_by_Andreev();
 std::vector<std::string> Data2_by_Andreev();
 std::vector<std::string> Data3_by_Andreev();
 
-// murmur.
+// murmur:
 std::vector<std::string> Data1_zaid();
 std::vector<std::string> Data2_zaid();
 std::vector<std::string> Data3_zaid();
 
-// SHA-256.
+// SHA-256:
 std::vector<std::string> Data1_SHA256();
 std::vector<std::string> Data2_SHA256();
 std::vector<std::string> Data3_SHA256();
@@ -28,7 +28,7 @@ std::vector<std::string> Data1_by_Ermakov();
 std::vector<std::string> Data2_by_Ermakov();
 std::vector<std::string> Data3_by_Ermakov();
 
-// CRC-32/ISO-HDLC.
+// CRC-32/ISO-HDLC:
 std::vector<std::string> Data1_by_Sadaev();
 std::vector<std::string> Data2_by_Sadaev();
 std::vector<std::string> Data3_by_Sadaev();
@@ -43,10 +43,11 @@ inline std::stack<DataSet> GenerateDataSets()
     dataSets.push({ "Zaid: 1000 chars", Data3_zaid() });
 
     // SHA-256:
-    dataSets.push({ "SHA256: favorable 5 (500000)", Data1_SHA256() });
-    dataSets.push({ "SHA256: normal 30 (50000)", Data2_SHA256() });
-    dataSets.push({ "SHA256: costly 1000 (50000)", Data3_SHA256() });
+    dataSets.push({ "Izavov: 5 chars", Data1_SHA256() });
+    dataSets.push({ "Izavov: 30 chars", Data2_SHA256() });
+    dataSets.push({ "Izavov: 1000 chars", Data3_SHA256() });
 
+    // fnv1a:
     dataSets.push({ "Ermakov: 5 chars", Data1_by_Ermakov() });
     dataSets.push({ "Ermakov: 30 chars", Data2_by_Ermakov() });
     dataSets.push({ "Ermakov: 1000 chars", Data3_by_Ermakov() });

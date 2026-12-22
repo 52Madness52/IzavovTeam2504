@@ -36,7 +36,7 @@
     <ClCompile Include="HashRace.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CryptoHashes.cpp">
+    <ClCompile Include="Algorithm_SHA256.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="DataSets_SHA256.cpp">
